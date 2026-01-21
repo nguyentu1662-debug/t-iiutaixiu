@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Game Tài Xỉu CỦA ANH HOÀNG</title>
+<style>
+    body {
+        background: radial-gradient(circle, #8b0000, #2b0000);
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .game {
+        margin-top: 50px;
+        background: #5a0000;
+        width: 420px;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px gold;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h1 {
+        color: gold;
+        margin-bottom: 10px;
+    }
+
+    .dice {
+        font-size: 60px;
+        margin: 10px;
+    }
+
+    .total {
+        font-size: 48px;
+        background: #300;
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        line-height: 120px;
+        margin: 20px auto;
+        border: 3px solid gold;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .tai {
+        background: #d40000;
+        color: white;
+    }
+
+    .xiu {
+        background: #0044ff;
+        color: white;
+    }
+
+    .roll {
+        background: gold;
+        color: black;
+        font-weight: bold;
+    }
+
+    .result {
+        margin-top: 15px;
+        font-size: 20px;
+        color: #ffd700;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>🎲 TÀI XỈU CỦA ANH HOÀNG 🎲</h1>
+
+    <div class="dice" id="dice">⚀ ⚀ ⚀</div>
+
+    <div class="total" id="total">0</div>
+
+    <button class="tai" onclick="choose('Tài')">TÀI</button>
+    <button class="xiu" onclick="choose('Xỉu')">XỈU</button>
+    <br>
+    <button class="roll" onclick="rollDice()">LẮC XÚC XẮC</button>
+
+    <div class="result" id="result">Chọn Tài hoặc Xỉu</div>
+</div>
+
+<script>
+let userChoice = "";
+
+function choose(choice) {
+    userChoice = choice;
+    document.getElementById("result").innerText = "Bạn đã chọn: " + choice;
+}
+
+function rollDice() {
+    if (userChoice === "") {
+        alert(" chọn Tài hoặc Xỉu trước nha!");
+        return;
+    }
+
+    let d1 = Math.floor(Math.random() * 6) + 1;
+    let d2 = Math.floor(Math.random() * 6) + 1;
+    let d3 = Math.floor(Math.random() * 6) + 1;
+
+    let total = d1 + d2 + d3;
+
+    document.getElementById("dice").innerText =
+        diceIcon(d1) + " " + diceIcon(d2) + " " + diceIcon(d3);
+
+    document.getElementById("total").innerText = total;
+
+    let resultText = "";
+    let gameResult = (total >= 11) ? "Tài" : "Xỉu";
+
+    if (gameResult === userChoice) {
+        resultText = "🎉  THẮNG! Kết quả: " + gameResult;
+    } else {
+        resultText = "😢  THUA! Kết quả: " + gameResult;
+    }
+
+    document.getElementById("result").innerText = resultText;
+}
+
+function diceIcon(n) {
+    return ["⚀","⚁","⚂","⚃","⚄","⚅"][n-1];
+}
+</script>
+
+</body>
+</html>
